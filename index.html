@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Peijie Li (李沛杰) — Department of Mathematics, The University of Hong Kong</title>
+  <meta name="description" content="Personal academic homepage of Peijie Li (李沛杰), Postdoctoral Fellow in the Department of Mathematics at The University of Hong Kong." />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', 'sans-serif'],
+            serif: ['Georgia', 'Cambria', 'Times New Roman', 'Times', 'serif'],
+            mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Monaco', 'Consolas', 'Liberation Mono', 'Courier New', 'monospace']
+          },
+          colors: {
+            paper: '#FAF9F6',
+            ink: '#1A1D20',
+            muted: '#5A626A',
+            hairline: '#E6E4DF',
+            accent: {
+              DEFAULT: '#1D4E78',
+              light: '#7CB2E8',
+              soft: '#EEF4F9'
+            },
+            night: {
+              bg: '#111315',
+              surface: '#181B1F',
+              border: '#282D34',
+              text: '#E6E8EB',
+              muted: '#9CA3AF'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    body {
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+      -webkit-font-smoothing: antialiased;
+    }
+    .academic-link {
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: color 150ms ease, border-color 150ms ease;
+    }
+    .academic-link:hover {
+      border-bottom-color: currentColor;
+    }
+    .section-anchor {
+      scroll-margin-top: 5rem;
+    }
+    @media print {
+      header, .no-print { display: none !important; }
+      body { background: #ffffff !important; color: #111111 !important; }
+    }
+  </style>
+</head>
+<body id="top" class="bg-paper text-ink dark:bg-night-bg dark:text-night-text font-sans leading-relaxed transition-colors duration-200 selection:bg-accent/15 dark:selection:bg-accent-light/20">
+
+  <!-- Sticky Minimalist Navigation -->
+  <header class="sticky top-0 z-40 bg-paper/90 dark:bg-night-bg/90 backdrop-blur-md border-b border-hairline dark:border-night-border">
+    <div class="max-w-3xl mx-auto px-5 sm:px-8 h-14 flex items-center justify-between">
+      <a href="#top" class="font-serif text-lg font-semibold tracking-tight text-ink dark:text-night-text hover:text-accent dark:hover:text-accent-light transition-colors whitespace-nowrap">
+        Peijie Li
+      </a>
+
+      <div class="flex items-center gap-1 sm:gap-5">
+        <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-5 text-sm text-muted dark:text-night-muted">
+          <a href="#about" class="hover:text-accent dark:hover:text-accent-light transition-colors">About</a>
+          <a href="#news" class="hover:text-accent dark:hover:text-accent-light transition-colors">News</a>
+          <a href="#publications" class="hover:text-accent dark:hover:text-accent-light transition-colors">Publications</a>
+          <a href="#talks" class="hover:text-accent dark:hover:text-accent-light transition-colors">Talks</a>
+          <a href="#teaching" class="hover:text-accent dark:hover:text-accent-light transition-colors">Teaching</a>
+          <a href="#background" class="hover:text-accent dark:hover:text-accent-light transition-colors">Background</a>
+        </nav>
+
+        <button
+          id="theme-toggle"
+          type="button"
+          aria-label="Toggle color theme"
+          class="p-2 rounded-lg text-muted dark:text-night-muted hover:text-ink dark:hover:text-night-text hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
+        >
+          <i data-lucide="moon" id="icon-moon" class="w-4 h-4"></i>
+          <i data-lucide="sun" id="icon-sun" class="w-4 h-4 hidden"></i>
+        </button>
+
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          class="md:hidden p-2 rounded-lg text-muted dark:text-night-muted hover:text-ink dark:hover:text-night-text hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
+        >
+          <i data-lucide="menu" id="icon-menu" class="w-5 h-5"></i>
+          <i data-lucide="x" id="icon-close" class="w-5 h-5 hidden"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <nav id="mobile-menu" aria-label="Mobile Navigation" class="hidden md:hidden border-t border-hairline dark:border-night-border bg-paper dark:bg-night-bg px-5 py-3">
+      <div class="flex flex-col space-y-1 text-sm">
+        <a href="#about" class="mobile-nav-link py-2 px-2 rounded-md text-muted dark:text-night-muted hover:text-accent dark:hover:text-accent-light hover:bg-black/5 dark:hover:bg-white/5">About</a>
+        <a href="#news" class="mobile-nav-link py-2 px-2 rounded-md text-muted dark:text-night-muted hover:text-accent dark:hover:text-accent-light hover:bg-black/5 dark:hover:bg-white/5">News</a>
+        <a href="#publications" class="mobile-nav-link py-2 px-2 rounded-md text-muted dark:text-night-muted hover:text-accent dark:hover:text-accent-light hover:bg-black/5 dark:hover:bg-white/5">Publications</a>
+        <a href="#talks" class="mobile-nav-link py-2 px-2 rounded-md text-muted dark:text-night-muted hover:text-accent dark:hover:text-accent-light hover:bg-black/5 dark:hover:bg-white/5">Talks</a>
+        <a href="#teaching" class="mobile-nav-link py-2 px-2 rounded-md text-muted dark:text-night-muted hover:text-accent dark:hover:text-accent-light hover:bg-black/5 dark:hover:bg-white/5">Teaching</a>
+        <a href="#background" class="mobile-nav-link py-2 px-2 rounded-md text-muted dark:text-night-muted hover:text-accent dark:hover:text-accent-light hover:bg-black/5 dark:hover:bg-white/5">Background</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="max-w-3xl mx-auto px-5 sm:px-8 py-10 sm:py-14 space-y-14">
+
+    <!-- About / Hero Section -->
+    <section id="about" class="section-anchor">
+      <div class="flex flex-col sm:flex-row sm:items-start gap-6 sm:gap-8">
+        <!--
+          Profile Photo Slot (GitHub Pages):
+          Place IMG_20261123_232420.jpg (or photo.jpg) in your repository root and uncomment the <img> tag below
+          (and remove the monogram fallback div) to display your photo permanently on GitHub Pages:
+          <img src="IMG_20261123_232420.jpg" alt="Peijie Li (李沛杰)" class="w-28 h-28 sm:w-32 sm:h-32 rounded-2xl object-cover object-[50%_26%] border border-hairline dark:border-night-border shrink-0 shadow-sm" />
+        -->
+        <img
+  	 src="photo.jpg"
+ 	 alt="Peijie Li (李沛杰)"
+ 	class="w-28 h-28 sm:w-32 sm:h-32 rounded-2xl object-cover object-[50%_26%] border border-hairline dark:border-night-border shrink-0 shadow-sm"
+	/>
+
+        <div class="flex-1 min-w-0">
+          <h1 class="font-serif text-3xl sm:text-4xl font-semibold tracking-tight text-ink dark:text-night-text flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
+            <span>Peijie Li</span>
+            <span class="font-sans text-lg sm:text-xl font-normal text-muted dark:text-night-muted">李沛杰</span>
+          </h1>
+          <p class="mt-1.5 text-base text-muted dark:text-night-muted">
+            Postdoctoral Fellow · Department of Mathematics
+          </p>
+          <p class="text-sm text-muted dark:text-night-muted">
+            The University of Hong Kong
+          </p>
+
+          <!-- Contact Strip -->
+          <div class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
+            <a
+              href="mailto:lipeijie98@connect.hku.hk"
+              class="inline-flex items-center gap-1.5 text-accent dark:text-accent-light academic-link"
+            >
+              <i data-lucide="mail" class="w-3.5 h-3.5 shrink-0"></i>
+              <span>lipeijie98@connect.hku.hk</span>
+            </a>
+
+            <button
+              id="copy-email-btn"
+              type="button"
+              class="no-print inline-flex items-center gap-1 px-2 py-0.5 text-xs rounded-md border border-hairline dark:border-night-border bg-white dark:bg-night-surface text-muted dark:text-night-muted hover:text-ink dark:hover:text-night-text hover:border-accent/40 dark:hover:border-accent-light/40 transition-colors"
+            >
+              <i data-lucide="copy" class="w-3 h-3"></i>
+              <span>Copy email</span>
+            </button>
+
+            <span class="inline-flex items-center gap-1.5 text-muted dark:text-night-muted">
+              <i data-lucide="phone" class="w-3.5 h-3.5 shrink-0"></i>
+              <span class="font-mono text-xs">(+852) 61596090</span>
+            </span>
+          </div>
+
+          <!-- Academic & Social Profiles -->
+          <div class="mt-3.5 flex flex-wrap items-center gap-2 text-xs">
+            <a
+              href="https://scholar.google.com/citations?user=LCK5yiIAAAAJ&hl=zh-CN"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border border-hairline dark:border-night-border bg-white dark:bg-night-surface text-ink/85 dark:text-night-text/85 hover:text-accent dark:hover:text-accent-light hover:border-accent/40 dark:hover:border-accent-light/40 transition-colors"
+            >
+              <i data-lucide="graduation-cap" class="w-3.5 h-3.5 text-accent dark:text-accent-light"></i>
+              <span>Google Scholar</span>
+            </a>
+            <a
+              href="https://orcid.org/0000-0003-1026-0925"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border border-hairline dark:border-night-border bg-white dark:bg-night-surface text-ink/85 dark:text-night-text/85 hover:text-accent dark:hover:text-accent-light hover:border-accent/40 dark:hover:border-accent-light/40 transition-colors"
+            >
+              <i data-lucide="badge-check" class="w-3.5 h-3.5 text-accent dark:text-accent-light"></i>
+              <span>ORCID</span>
+            </a>
+            <a
+              href="https://www.researchgate.net/profile/Peijie-Li-5"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border border-hairline dark:border-night-border bg-white dark:bg-night-surface text-ink/85 dark:text-night-text/85 hover:text-accent dark:hover:text-accent-light hover:border-accent/40 dark:hover:border-accent-light/40 transition-colors"
+            >
+              <i data-lucide="flask-conical" class="w-3.5 h-3.5 text-accent dark:text-accent-light"></i>
+              <span>ResearchGate</span>
+            </a>
+            <a
+              href="https://github.com/PeijieLi98"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border border-hairline dark:border-night-border bg-white dark:bg-night-surface text-ink/85 dark:text-night-text/85 hover:text-accent dark:hover:text-accent-light hover:border-accent/40 dark:hover:border-accent-light/40 transition-colors"
+            >
+              <i data-lucide="github" class="w-3.5 h-3.5 text-accent dark:text-accent-light"></i>
+              <span>GitHub</span>
+            </a>
+            <a
+              href="https://www.linkedin.com/in/peijie-li-b81b8629b"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border border-hairline dark:border-night-border bg-white dark:bg-night-surface text-ink/85 dark:text-night-text/85 hover:text-accent dark:hover:text-accent-light hover:border-accent/40 dark:hover:border-accent-light/40 transition-colors"
+            >
+              <i data-lucide="linkedin" class="w-3.5 h-3.5 text-accent dark:text-accent-light"></i>
+              <span>LinkedIn</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bio Paragraph -->
+      <div class="mt-7 space-y-3.5 text-[15px] leading-7 text-ink/90 dark:text-night-text/90">
+        <p>
+          I am a Postdoctoral Fellow in the Department of Mathematics at <strong>The University of Hong Kong</strong> (since November 2025), working with Prof. Guangyue Han. Previously, I received my Ph.D. in Mathematics from The University of Hong Kong (2020–2025) under the supervision of Prof. Guangyue Han, and dual bachelor's degrees (B.S. in Mathematics and Applied Mathematics; B.E. in Nuclear Engineering and Technology) from <strong>Shanghai Jiao Tong University</strong> (2016–2020).
+        </p>
+        <p>
+          My research lies at the intersection of probability theory, analysis, and information theory, with particular emphasis on functional inequalities, semigroup methods, and both classical and quantum Boolean function analysis.
+        </p>
+      </div>
+
+      <!-- Research Interests -->
+      <div class="mt-5 flex flex-wrap items-center gap-2">
+        <span class="text-xs uppercase tracking-wider font-medium text-muted dark:text-night-muted mr-1">Interests</span>
+        <span class="px-2.5 py-1 text-xs rounded-full bg-white dark:bg-night-surface border border-hairline dark:border-night-border text-ink/85 dark:text-night-text/85">Probability Theory</span>
+        <span class="px-2.5 py-1 text-xs rounded-full bg-white dark:bg-night-surface border border-hairline dark:border-night-border text-ink/85 dark:text-night-text/85">Functional Inequalities</span>
+        <span class="px-2.5 py-1 text-xs rounded-full bg-white dark:bg-night-surface border border-hairline dark:border-night-border text-ink/85 dark:text-night-text/85">Boolean Function Analysis</span>
+        <span class="px-2.5 py-1 text-xs rounded-full bg-white dark:bg-night-surface border border-hairline dark:border-night-border text-ink/85 dark:text-night-text/85">Information Geometry</span>
+        <span class="px-2.5 py-1 text-xs rounded-full bg-white dark:bg-night-surface border border-hairline dark:border-night-border text-ink/85 dark:text-night-text/85">Quantum Information</span>
+      </div>
+    </section>
+
+    <!-- News Section -->
+    <section id="news" class="section-anchor pt-2 border-t border-hairline dark:border-night-border">
+      <div class="flex items-baseline justify-between mb-5 pt-6">
+        <h2 class="font-serif text-xl sm:text-2xl font-semibold tracking-tight text-ink dark:text-night-text">
+          News
+        </h2>
+        <button
+          id="toggle-news-btn"
+          type="button"
+          class="no-print text-xs font-medium text-accent dark:text-accent-light hover:underline underline-offset-4 transition-colors"
+        >
+          Show all (7)
+        </button>
+      </div>
+
+      <ul id="news-list" class="space-y-3 text-sm"></ul>
+    </section>
+
+    <!-- Publications & Preprints Section -->
+    <section id="publications" class="section-anchor pt-2 border-t border-hairline dark:border-night-border">
+      <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-3 mb-6 pt-6">
+        <h2 class="font-serif text-xl sm:text-2xl font-semibold tracking-tight text-ink dark:text-night-text">
+          Publications &amp; Preprints
+        </h2>
+
+        <!-- Interactive Category Filters -->
+        <div id="pub-filters" class="no-print flex flex-wrap gap-1.5" role="group" aria-label="Filter publications by category">
+          <button type="button" data-filter="all" class="pub-filter-btn px-2.5 py-1 text-xs rounded-md border transition-colors">All (4)</button>
+          <button type="button" data-filter="preprint" class="pub-filter-btn px-2.5 py-1 text-xs rounded-md border transition-colors">Preprints (2)</button>
+          <button type="button" data-filter="conference" class="pub-filter-btn px-2.5 py-1 text-xs rounded-md border transition-colors">Conference (1)</button>
+          <button type="button" data-filter="thesis" class="pub-filter-btn px-2.5 py-1 text-xs rounded-md border transition-colors">Thesis (1)</button>
+        </div>
+      </div>
+
+      <div id="pub-list" class="space-y-5"></div>
+    </section>
+
+    <!-- Talks & Presentations Section -->
+    <section id="talks" class="section-anchor pt-2 border-t border-hairline dark:border-night-border">
+      <div class="pt-6 mb-5">
+        <h2 class="font-serif text-xl sm:text-2xl font-semibold tracking-tight text-ink dark:text-night-text">
+          Talks &amp; Presentations
+        </h2>
+      </div>
+
+      <ul id="talks-list" class="space-y-4"></ul>
+    </section>
+
+    <!-- Teaching Section -->
+    <section id="teaching" class="section-anchor pt-2 border-t border-hairline dark:border-night-border">
+      <div class="pt-6 mb-5">
+        <h2 class="font-serif text-xl sm:text-2xl font-semibold tracking-tight text-ink dark:text-night-text">
+          Teaching
+        </h2>
+        <p class="mt-1 text-xs text-muted dark:text-night-muted">
+          Tutorial instruction at the Department of Mathematics, The University of Hong Kong.
+        </p>
+      </div>
+
+      <div class="divide-y divide-hairline dark:divide-night-border border-y border-hairline dark:border-night-border">
+        <div class="py-3.5 flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+          <div>
+            <span class="font-mono text-xs font-medium text-accent dark:text-accent-light mr-2">MATH4404</span>
+            <span class="text-sm font-medium text-ink dark:text-night-text">Functional Analysis</span>
+            <span class="text-xs text-muted dark:text-night-muted ml-1.5">(Tutorial)</span>
+          </div>
+          <span class="font-mono text-xs text-muted dark:text-night-muted shrink-0">Spring 2023 &amp; 2024</span>
+        </div>
+
+        <div class="py-3.5 flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+          <div>
+            <span class="font-mono text-xs font-medium text-accent dark:text-accent-light mr-2">MATH3603</span>
+            <span class="text-sm font-medium text-ink dark:text-night-text">Probability Theory</span>
+            <span class="text-xs text-muted dark:text-night-muted ml-1.5">(Tutorial)</span>
+          </div>
+          <span class="font-mono text-xs text-muted dark:text-night-muted shrink-0">Fall 2021</span>
+        </div>
+
+        <div class="py-3.5 flex flex-col sm:flex-row sm:items-baseline justify-between gap-1">
+          <div>
+            <span class="font-mono text-xs font-medium text-accent dark:text-accent-light mr-2">MATH1009</span>
+            <span class="text-sm font-medium text-ink dark:text-night-text">Basic Mathematics for Business and Economics</span>
+            <span class="text-xs text-muted dark:text-night-muted ml-1.5">(Tutorial)</span>
+          </div>
+          <span class="font-mono text-xs text-muted dark:text-night-muted shrink-0">2021 – 2023</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Background: Experience, Education & Honors -->
+    <section id="background" class="section-anchor pt-2 border-t border-hairline dark:border-night-border">
+      <div class="pt-6 space-y-9">
+        <h2 class="font-serif text-xl sm:text-2xl font-semibold tracking-tight text-ink dark:text-night-text">
+          Academic Background
+        </h2>
+
+        <!-- Appointments & Education Timeline -->
+        <div>
+          <h3 class="text-xs uppercase tracking-wider font-semibold text-muted dark:text-night-muted mb-4">
+            Appointments &amp; Education
+          </h3>
+          <div class="relative border-l border-hairline dark:border-night-border pl-5 space-y-5 ml-1">
+            <div class="relative">
+              <span class="absolute -left-[25px] top-1.5 w-2 h-2 rounded-full bg-accent dark:bg-accent-light"></span>
+              <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-0.5">
+                <p class="text-sm font-medium text-ink dark:text-night-text">Postdoctoral Fellow, Department of Mathematics</p>
+                <span class="font-mono text-xs text-muted dark:text-night-muted shrink-0">2025.11 – Present</span>
+              </div>
+              <p class="text-sm text-muted dark:text-night-muted">The University of Hong Kong · Supervised by Prof. Guangyue Han</p>
+            </div>
+
+            <div class="relative">
+              <span class="absolute -left-[25px] top-1.5 w-2 h-2 rounded-full bg-hairline dark:bg-night-border ring-2 ring-paper dark:ring-night-bg"></span>
+              <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-0.5">
+                <p class="text-sm font-medium text-ink dark:text-night-text">Ph.D. in Mathematics</p>
+                <span class="font-mono text-xs text-muted dark:text-night-muted shrink-0">2020.09 – 2025.08</span>
+              </div>
+              <p class="text-sm text-muted dark:text-night-muted">The University of Hong Kong · Supervised by Prof. Guangyue Han</p>
+            </div>
+
+            <div class="relative">
+              <span class="absolute -left-[25px] top-1.5 w-2 h-2 rounded-full bg-hairline dark:bg-night-border ring-2 ring-paper dark:ring-night-bg"></span>
+              <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-0.5">
+                <p class="text-sm font-medium text-ink dark:text-night-text">B.S. in Mathematics and Applied Mathematics &amp; B.E. in Nuclear Engineering and Technology</p>
+                <span class="font-mono text-xs text-muted dark:text-night-muted shrink-0">2016.09 – 2020.06</span>
+              </div>
+              <p class="text-sm text-muted dark:text-night-muted">Shanghai Jiao Tong University</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Honors & Fellowships -->
+        <div>
+          <h3 class="text-xs uppercase tracking-wider font-semibold text-muted dark:text-night-muted mb-3">
+            Honors &amp; Fellowships
+          </h3>
+          <ul class="space-y-2.5 text-sm">
+            <li class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-0.5">
+              <span>
+                <span class="font-medium text-ink dark:text-night-text">Dissertation Year Fellowship</span>
+                <span class="text-muted dark:text-night-muted"> · The University of Hong Kong</span>
+              </span>
+              <span class="font-mono text-xs text-muted dark:text-night-muted shrink-0">2024 – 2025</span>
+            </li>
+            <li class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-0.5">
+              <span>
+                <span class="font-medium text-ink dark:text-night-text">Postgraduate Scholarship</span>
+                <span class="text-muted dark:text-night-muted"> · The University of Hong Kong</span>
+              </span>
+              <span class="font-mono text-xs text-muted dark:text-night-muted shrink-0">2020 – 2024</span>
+            </li>
+            <li class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-0.5">
+              <span>
+                <span class="font-medium text-ink dark:text-night-text">University Postgraduate Fellowship</span>
+                <span class="text-muted dark:text-night-muted"> · The University of Hong Kong</span>
+              </span>
+              <span class="font-mono text-xs text-muted dark:text-night-muted shrink-0">2020</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Minimalist Academic Footer -->
+  <footer class="border-t border-hairline dark:border-night-border mt-8">
+    <div class="max-w-3xl mx-auto px-5 sm:px-8 py-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-muted dark:text-night-muted">
+      <p>© 2026 Peijie Li (李沛杰) · Department of Mathematics, The University of Hong Kong</p>
+      <div class="flex items-center no-print">
+        <a href="#top" class="inline-flex items-center gap-1 hover:text-accent dark:hover:text-accent-light transition-colors">
+          <span>Back to top</span>
+          <i data-lucide="arrow-up" class="w-3 h-3"></i>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-5 right-5 z-50 px-3.5 py-2 rounded-lg text-xs font-medium bg-ink text-white dark:bg-night-text dark:text-night-bg shadow-lg opacity-0 translate-y-2 pointer-events-none transition-all duration-200"
+  ></div>
+
+  <script>
+    (function () {
+      const NEWS_ITEMS = [
+        {
+          date: '2026.10',
+          html: 'Gave an invited talk on <em>Boolean function analysis and Talagrand-type inequalities</em> at Sun Yat-Sen University (host: Prof. Li Chen).'
+        },
+        {
+          date: '2026.07',
+          html: 'Gave an invited talk on <em>Quantum Talagrand-type inequalities via variance decay</em> at Wuhan University (host: Prof. Li Gao). <a href="https://maths.whu.edu.cn/info/1115/168392.htm" target="_blank" rel="noopener noreferrer" class="text-accent dark:text-accent-light academic-link">[Abstract]</a>'
+        },
+        {
+          date: '2026.06',
+          html: 'Posted a new preprint with Guangyue Han: <em>High-order Talagrand and Eldan–Gross inequalities via Besov-type variance functionals</em>. <a href="https://arxiv.org/abs/2606.14876" target="_blank" rel="noopener noreferrer" class="text-accent dark:text-accent-light academic-link">[arXiv:2606.14876]</a>'
+        },
+        {
+          date: '2026.04',
+          html: 'Gave an invited talk on <em>Quantum Boolean analysis and Talagrand-type inequalities</em> at Xi\'an Jiao Tong University (host: Prof. Yonglong Li). <a href="https://meeting.xjtu.edu.cn/lecturenotice/6941.htm" target="_blank" rel="noopener noreferrer" class="text-accent dark:text-accent-light academic-link">[Abstract]</a>'
+        },
+        {
+          date: '2026.01',
+          html: 'Posted a preprint with Fan Chang: <em>Quantum Talagrand-type inequalities via variance decay</em> (submitted to <em>Journal of Functional Analysis</em>). <a href="https://arxiv.org/abs/2601.01900" target="_blank" rel="noopener noreferrer" class="text-accent dark:text-accent-light academic-link">[arXiv:2601.01900]</a>'
+        },
+        {
+          date: '2025.11',
+          html: 'Started as a Postdoctoral Fellow in the Department of Mathematics at The University of Hong Kong, working with Prof. Guangyue Han.'
+        },
+        {
+          date: '2025',
+          html: 'Paper <em>Multiobjective distribution matching</em> (with Xiaoyuan Zhang, et al.) appeared in the 42nd International Conference on Machine Learning (ICML 2025). <a href="https://proceedings.mlr.press/v267/zhang25as.html" target="_blank" rel="noopener noreferrer" class="text-accent dark:text-accent-light academic-link">[PMLR]</a>'
+        }
+      ];
+
+      const PUBLICATIONS = [
+        {
+          id: 'pub-2026-besov',
+          category: 'preprint',
+          title: 'High-order Talagrand and Eldan–Gross inequalities via Besov-type variance functionals',
+          authors: 'Guangyue Han and Peijie Li',
+          venue: 'arXiv preprint, 2026 · to be submitted',
+          badge: 'Preprint',
+          linkLabel: 'arXiv:2606.14876',
+          linkUrl: 'https://arxiv.org/abs/2606.14876',
+          bibtex: `@misc{han2026highorder,\n  title={High-order Talagrand and Eldan--Gross inequalities via Besov-type variance functionals},\n  author={Han, Guangyue and Li, Peijie},\n  year={2026},\n  eprint={2606.14876},\n  archivePrefix={arXiv}\n}`
+        },
+        {
+          id: 'pub-2026-quantum',
+          category: 'preprint',
+          title: 'Quantum Talagrand-type inequalities via variance decay',
+          authors: 'Fan Chang and Peijie Li',
+          venue: 'arXiv preprint, 2026 · submitted to Journal of Functional Analysis',
+          badge: 'Submitted',
+          linkLabel: 'arXiv:2601.01900',
+          linkUrl: 'https://arxiv.org/abs/2601.01900',
+          bibtex: `@misc{chang2026quantum,\n  title={Quantum Talagrand-type inequalities via variance decay},\n  author={Chang, Fan and Li, Peijie},\n  year={2026},\n  eprint={2601.01900},\n  archivePrefix={arXiv}\n}`
+        },
+        {
+          id: 'pub-2025-icml',
+          category: 'conference',
+          title: 'Multiobjective distribution matching',
+          authors: 'Xiaoyuan Zhang, Peijie Li, Yingying Yu, Yichi Zhang, Han Zhao, and Qingfu Zhang',
+          venue: '42nd International Conference on Machine Learning (ICML), PMLR 267:75413–75426, 2025',
+          badge: 'ICML 2025',
+          linkLabel: 'PMLR 267:75413-75426',
+          linkUrl: 'https://proceedings.mlr.press/v267/zhang25as.html',
+          bibtex: `@inproceedings{zhang2025multiobjective,\n  title={Multiobjective distribution matching},\n  author={Zhang, Xiaoyuan and Li, Peijie and Yu, Yingying and Zhang, Yichi and Zhao, Han and Zhang, Qingfu},\n  booktitle={Proceedings of the 42nd International Conference on Machine Learning},\n  series={Proceedings of Machine Learning Research},\n  volume={267},\n  pages={75413--75426},\n  year={2025}\n}`
+        },
+        {
+          id: 'pub-2024-thesis',
+          category: 'thesis',
+          title: 'A semigroup approach to Talagrand-type isoperimetric inequalities',
+          authors: 'Peijie Li',
+          venue: 'Ph.D. Thesis, The University of Hong Kong, 2024',
+          badge: 'Ph.D. Thesis',
+          linkLabel: 'HKU Scholars Hub 10722/367420',
+          linkUrl: 'https://hub.hku.hk/handle/10722/367420',
+          bibtex: `@phdthesis{li2024semigroup,\n  title={A semigroup approach to Talagrand-type isoperimetric inequalities},\n  author={Li, Peijie},\n  school={The University of Hong Kong},\n  year={2024}\n}`
+        }
+      ];
+
+      const TALKS = [
+        {
+          date: '2026.10',
+          title: 'Boolean function analysis and Talagrand-type inequalities',
+          venue: 'Sun Yat-Sen University',
+          detail: 'Invited by Prof. Li Chen',
+          links: []
+        },
+        {
+          date: '2026.07',
+          title: 'Quantum Talagrand-type inequalities via variance decay',
+          venue: 'Wuhan University',
+          detail: 'Invited by Prof. Li Gao',
+          links: [
+            { label: 'Abstract', url: 'https://maths.whu.edu.cn/info/1115/168392.htm' }
+          ]
+        },
+        {
+          date: '2026.04',
+          title: 'Quantum Boolean analysis and Talagrand-type inequalities',
+          venue: "Xi'an Jiao Tong University",
+          detail: 'Invited by Prof. Yonglong Li',
+          links: [
+            { label: 'Abstract', url: 'https://meeting.xjtu.edu.cn/lecturenotice/6941.htm' }
+          ]
+        },
+        {
+          date: '2025.04',
+          title: 'Boolean functions and isoperimetric inequalities',
+          venue: 'Shanghai Jiao Tong University',
+          detail: 'Invited by Prof. Yaokun Wu',
+          links: []
+        },
+        {
+          date: '2024.08',
+          title: 'A semigroup approach to Talagrand-type isoperimetric inequalities',
+          venue: 'The 2024 Information Theory Month, The University of Hong Kong',
+          detail: 'Informal workshop talk',
+          links: [
+            { label: 'Slides', url: 'https://hkumath.hku.hk/~ghan/ITM/Peijie.pdf' },
+            { label: 'Event', url: 'https://hkumath.hku.hk/~ghan/ITM/' }
+          ]
+        }
+      ];
+
+      const state = {
+        theme: 'light',
+        showAllNews: false,
+        pubFilter: 'all',
+        openBibtexIds: new Set()
+      };
+
+      let toastTimer = null;
+
+      function showToast(message) {
+        const toast = document.getElementById('toast');
+        if (!toast) return;
+        toast.textContent = message;
+        toast.classList.remove('opacity-0', 'translate-y-2');
+        toast.classList.add('opacity-100', 'translate-y-0');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          toast.classList.remove('opacity-100', 'translate-y-0');
+          toast.classList.add('opacity-0', 'translate-y-2');
+        }, 2200);
+      }
+
+      function copyText(text, successMsg) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => {
+            showToast(successMsg);
+          }).catch(() => {
+            fallbackCopy(text, successMsg);
+          });
+        } else {
+          fallbackCopy(text, successMsg);
+        }
+      }
+
+      function fallbackCopy(text, successMsg) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast(successMsg);
+        } catch (err) {
+          showToast('Copy failed — please copy manually');
+        }
+        document.body.removeChild(ta);
+      }
+
+      function applyTheme(theme) {
+        state.theme = theme;
+        const root = document.documentElement;
+        const moonIcon = document.getElementById('icon-moon');
+        const sunIcon = document.getElementById('icon-sun');
+        if (theme === 'dark') {
+          root.classList.add('dark');
+          if (moonIcon) moonIcon.classList.add('hidden');
+          if (sunIcon) sunIcon.classList.remove('hidden');
+        } else {
+          root.classList.remove('dark');
+          if (moonIcon) moonIcon.classList.remove('hidden');
+          if (sunIcon) sunIcon.classList.add('hidden');
+        }
+        try {
+          localStorage.setItem('academic-homepage-theme', theme);
+        } catch (e) {
+          // Ignore storage restrictions
+        }
+      }
+
+      function renderNews() {
+        const list = document.getElementById('news-list');
+        const btn = document.getElementById('toggle-news-btn');
+        if (!list || !btn) return;
+
+        const visible = state.showAllNews ? NEWS_ITEMS : NEWS_ITEMS.slice(0, 5);
+        list.innerHTML = visible.map((item) => `
+          <li class="flex flex-col sm:flex-row gap-1 sm:gap-5">
+            <span class="font-mono text-xs text-muted dark:text-night-muted pt-0.5 w-16 shrink-0">${item.date}</span>
+            <p class="text-ink/90 dark:text-night-text/90 leading-6">${item.html}</p>
+          </li>
+        `).join('');
+
+        btn.textContent = state.showAllNews ? 'Show fewer' : `Show all (${NEWS_ITEMS.length})`;
+      }
+
+      function formatAuthors(authors) {
+        return authors.replace(/Peijie Li/g, '<strong class="font-semibold text-ink dark:text-night-text">Peijie Li</strong>');
+      }
+
+      function renderPublications() {
+        const container = document.getElementById('pub-list');
+        if (!container) return;
+
+        const filterBtns = document.querySelectorAll('.pub-filter-btn');
+        filterBtns.forEach((btn) => {
+          const isActive = btn.dataset.filter === state.pubFilter;
+          if (isActive) {
+            btn.className = 'pub-filter-btn px-2.5 py-1 text-xs rounded-md border transition-colors bg-accent text-white border-accent dark:bg-accent-light dark:text-night-bg dark:border-accent-light font-medium';
+          } else {
+            btn.className = 'pub-filter-btn px-2.5 py-1 text-xs rounded-md border transition-colors bg-white dark:bg-night-surface text-muted dark:text-night-muted border-hairline dark:border-night-border hover:text-ink dark:hover:text-night-text';
+          }
+        });
+
+        const filtered = state.pubFilter === 'all'
+          ? PUBLICATIONS
+          : PUBLICATIONS.filter((p) => p.category === state.pubFilter);
+
+        container.innerHTML = filtered.map((pub) => {
+          const bibOpen = state.openBibtexIds.has(pub.id);
+          return `
+            <article class="group pl-4 border-l-2 border-hairline dark:border-night-border hover:border-accent dark:hover:border-accent-light transition-colors">
+              <div class="flex flex-wrap items-center gap-2 mb-1">
+                <span class="px-2 py-0.5 text-[11px] font-medium rounded bg-accent-soft text-accent dark:bg-accent-light/15 dark:text-accent-light">
+                  ${pub.badge}
+                </span>
+              </div>
+              <h3 class="text-[15px] font-semibold leading-snug text-ink dark:text-night-text">
+                <a href="${pub.linkUrl}" target="_blank" rel="noopener noreferrer" class="hover:text-accent dark:hover:text-accent-light transition-colors">
+                  ${pub.title}
+                </a>
+              </h3>
+              <p class="mt-1 text-sm text-muted dark:text-night-muted">
+                ${formatAuthors(pub.authors)}
+              </p>
+              <p class="mt-0.5 text-xs text-muted dark:text-night-muted italic">
+                ${pub.venue}
+              </p>
+
+              <div class="mt-2.5 flex flex-wrap items-center gap-2 no-print">
+                <a
+                  href="${pub.linkUrl}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-mono rounded-md border border-hairline dark:border-night-border bg-white dark:bg-night-surface text-accent dark:text-accent-light hover:border-accent dark:hover:border-accent-light transition-colors"
+                >
+                  <span>${pub.linkLabel}</span>
+                  <i data-lucide="external-link" class="w-3 h-3"></i>
+                </a>
+
+                <button
+                  type="button"
+                  data-bibtex-toggle="${pub.id}"
+                  class="inline-flex items-center gap-1 px-2.5 py-1 text-xs rounded-md border border-hairline dark:border-night-border bg-white dark:bg-night-surface text-muted dark:text-night-muted hover:text-ink dark:hover:text-night-text hover:border-accent/40 dark:hover:border-accent-light/40 transition-colors"
+                >
+                  <i data-lucide="quote" class="w-3 h-3"></i>
+                  <span>${bibOpen ? 'Hide BibTeX' : 'BibTeX'}</span>
+                </button>
+              </div>
+
+              ${bibOpen ? `
+                <div class="mt-3 p-3 rounded-lg bg-white dark:bg-night-surface border border-hairline dark:border-night-border relative">
+                  <button
+                    type="button"
+                    data-bibtex-copy="${pub.id}"
+                    class="absolute top-2.5 right-2.5 inline-flex items-center gap-1 px-2 py-1 text-[11px] rounded border border-hairline dark:border-night-border bg-paper dark:bg-night-bg text-muted dark:text-night-muted hover:text-ink dark:hover:text-night-text transition-colors"
+                  >
+                    <i data-lucide="copy" class="w-3 h-3"></i>
+                    <span>Copy</span>
+                  </button>
+                  <pre class="font-mono text-xs text-ink/85 dark:text-night-text/85 overflow-x-auto pr-16 leading-relaxed">${pub.bibtex}</pre>
+                </div>
+              ` : ''}
+            </article>
+          `;
+        }).join('');
+
+        if (window.lucide) {
+          window.lucide.createIcons();
+        }
+      }
+
+      function renderTalks() {
+        const list = document.getElementById('talks-list');
+        if (!list) return;
+
+        list.innerHTML = TALKS.map((talk) => {
+          const linksHtml = talk.links.length > 0
+            ? `<div class="mt-1.5 flex flex-wrap gap-2">${talk.links.map((l) => `
+                <a href="${l.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-xs text-accent dark:text-accent-light academic-link">
+                  <span>[${l.label}]</span>
+                </a>
+              `).join('')}</div>`
+            : '';
+
+          return `
+            <li class="flex flex-col sm:flex-row gap-1 sm:gap-5">
+              <span class="font-mono text-xs text-muted dark:text-night-muted pt-0.5 w-16 shrink-0">${talk.date}</span>
+              <div class="flex-1 min-w-0">
+                <p class="text-sm font-medium text-ink dark:text-night-text">${talk.title}</p>
+                <p class="text-xs text-muted dark:text-night-muted mt-0.5">${talk.venue} · ${talk.detail}</p>
+                ${linksHtml}
+              </div>
+            </li>
+          `;
+        }).join('');
+      }
+
+      function init() {
+        let savedTheme = 'light';
+        try {
+          const stored = localStorage.getItem('academic-homepage-theme');
+          if (stored === 'dark' || stored === 'light') {
+            savedTheme = stored;
+          }
+        } catch (e) {
+          // Ignore storage restrictions
+        }
+        applyTheme(savedTheme);
+
+        renderNews();
+        renderPublications();
+        renderTalks();
+
+        if (window.lucide) {
+          window.lucide.createIcons();
+        }
+
+        // Theme toggle
+        const themeBtn = document.getElementById('theme-toggle');
+        if (themeBtn) {
+          themeBtn.addEventListener('click', () => {
+            applyTheme(state.theme === 'dark' ? 'light' : 'dark');
+          });
+        }
+
+        // Mobile menu toggle
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('icon-menu');
+        const closeIcon = document.getElementById('icon-close');
+        if (mobileBtn && mobileMenu) {
+          mobileBtn.addEventListener('click', () => {
+            const isHidden = mobileMenu.classList.toggle('hidden');
+            mobileBtn.setAttribute('aria-expanded', String(!isHidden));
+            if (menuIcon) menuIcon.classList.toggle('hidden', !isHidden);
+            if (closeIcon) closeIcon.classList.toggle('hidden', isHidden);
+          });
+
+          mobileMenu.querySelectorAll('.mobile-nav-link').forEach((link) => {
+            link.addEventListener('click', () => {
+              mobileMenu.classList.add('hidden');
+              mobileBtn.setAttribute('aria-expanded', 'false');
+              if (menuIcon) menuIcon.classList.remove('hidden');
+              if (closeIcon) closeIcon.classList.add('hidden');
+            });
+          });
+        }
+
+        // Local photo preview picker
+        const uploadPhotoBtn = document.getElementById('upload-photo-btn');
+        const photoFileInput = document.getElementById('photo-file-input');
+        const avatarPreviewImg = document.getElementById('avatar-preview-img');
+        const avatarMonogram = document.getElementById('avatar-monogram');
+        if (uploadPhotoBtn && photoFileInput && avatarPreviewImg && avatarMonogram) {
+          uploadPhotoBtn.addEventListener('click', () => {
+            photoFileInput.click();
+          });
+          photoFileInput.addEventListener('change', (e) => {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (evt) => {
+              avatarPreviewImg.src = evt.target.result;
+              avatarPreviewImg.classList.remove('hidden');
+              avatarMonogram.classList.add('hidden');
+              showToast('Profile photo loaded for preview');
+            };
+            reader.readAsDataURL(file);
+          });
+        }
+
+        // Copy email
+        const copyEmailBtn = document.getElementById('copy-email-btn');
+        if (copyEmailBtn) {
+          copyEmailBtn.addEventListener('click', () => {
+            copyText('lipeijie98@connect.hku.hk', 'Email address copied');
+          });
+        }
+
+        // News toggle
+        const toggleNewsBtn = document.getElementById('toggle-news-btn');
+        if (toggleNewsBtn) {
+          toggleNewsBtn.addEventListener('click', () => {
+            state.showAllNews = !state.showAllNews;
+            renderNews();
+          });
+        }
+
+        // Publication filter delegation
+        const pubFilters = document.getElementById('pub-filters');
+        if (pubFilters) {
+          pubFilters.addEventListener('click', (e) => {
+            const btn = e.target.closest('.pub-filter-btn');
+            if (!btn) return;
+            state.pubFilter = btn.dataset.filter;
+            renderPublications();
+          });
+        }
+
+        // Publication BibTeX toggle & copy delegation
+        const pubList = document.getElementById('pub-list');
+        if (pubList) {
+          pubList.addEventListener('click', (e) => {
+            const toggleBtn = e.target.closest('[data-bibtex-toggle]');
+            if (toggleBtn) {
+              const id = toggleBtn.dataset.bibtexToggle;
+              if (state.openBibtexIds.has(id)) {
+                state.openBibtexIds.delete(id);
+              } else {
+                state.openBibtexIds.add(id);
+              }
+              renderPublications();
+              return;
+            }
+
+            const copyBtn = e.target.closest('[data-bibtex-copy]');
+            if (copyBtn) {
+              const id = copyBtn.dataset.bibtexCopy;
+              const pub = PUBLICATIONS.find((p) => p.id === id);
+              if (pub) {
+                copyText(pub.bibtex, 'BibTeX copied to clipboard');
+              }
+            }
+          });
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', init);
+    })();
+  </script>
+</body>
+</html>
